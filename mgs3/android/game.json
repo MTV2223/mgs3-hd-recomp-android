@@ -1,6 +1,19 @@
 {
   "id": "mgs3", "title": "MGS3", "background": "terrain", "gyro": true,
   "disc": "Supported: MGS HD Collection disc 1, title 4B4E0840, media 34C740C3, version 0.0.0.4.",
+  "trim": {"needed": ["default.xex", "mgs3", "mgs3.xex"], "neighbor": "MGS2"},
+  "news": [
+    {"version": "0.6", "changes": [
+      "Free up space: trims your disc image from 8.7 GB to about 4 GB",
+      "Touch controls: an Xbox gamepad on the screen, here and in the Back menu",
+      "What's new, and links to the other games, on this screen"
+    ]},
+    {"version": "0.5", "changes": [
+      "First public test version",
+      "Gyro aiming in first person, with sensitivity, in the Back menu",
+      "Metal Gear and Metal Gear 2: Solid Snake in the main menu"
+    ]}
+  ],
   "programs": [
     {"name": "mgs3", "file": "mgs3.xex", "sha256": "c583d7273d8cc93036423f593d299b5620323462b8e03aa5d2dbcba8c1ab465d"},
     {"name": "mg1", "file": "mgs3/mg1.xex", "sha256": "7943a771deb9439cecfd1014c8569c7b867a18c927839f39e34a0753d70508e9"},

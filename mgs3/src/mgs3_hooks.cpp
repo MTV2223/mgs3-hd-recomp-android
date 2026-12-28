@@ -16,6 +16,7 @@
 
 #include "generated/mgs3/mgs3_funcs.h"
 #include "gyro.h"
+#include "pad.h"
 #include "pause.h"
 
 using namespace std::chrono_literals;
@@ -226,4 +227,14 @@ REX_HOOK_RAW(sub_822E0C20) {
     REX_STORE_U16(player + 1698, static_cast<u16>(REX_LOAD_U16(player + 1698) + yaw));
   }
   __imp__sub_822E0C20(ctx, base);
+}
+
+// XInputGetState, for the touch controls. The game has its own stealth walk on the D-pad.
+REX_EXTERN(__imp__sub_82B58660);
+REX_HOOK_RAW(sub_82B58660) {
+  const u32 user = ctx.r3.u32, state = ctx.r4.u32;
+  __imp__sub_82B58660(ctx, base);
+  if (user == 0 && ctx.r3.u32 == 0) {
+    pad::Apply(base + state, 0, 0, false, false);
+  }
 }

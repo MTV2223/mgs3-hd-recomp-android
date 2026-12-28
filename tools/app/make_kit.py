@@ -43,7 +43,11 @@ S = SYS / 'usr/lib/aarch64-linux-android'
 rt = next((NDK / 'lib/clang').iterdir()) / 'lib/linux'
 for f in ('crtbegin_so.o', 'crtend_so.o', 'libc.so', 'libm.so', 'libdl.so', 'liblog.so', 'libandroid.so'): put(S / '33' / f, K / 'lib/sys' / f)
 put(rt / 'libclang_rt.builtins-aarch64-android.a', K / 'lib/sys/libbuiltins.a'); put(rt / 'aarch64/libunwind.a', K / 'lib/sys/libunwind.a')
-put(P / f'{G}_manifest.toml', K / 'project' / G / f'{G}_manifest.toml')
+# The app has one disc, so its programs are in input/. Here those of disc 2 have a folder of their own.
+game = json.loads((P / 'android/game.json').read_text()); INPUT = P.parent / 'input'
+if game.get('disc_number', 1) != 1: INPUT /= f"disc{game['disc_number']}"
+M = K / 'project' / G / f'{G}_manifest.toml'; M.parent.mkdir(parents=True)
+M.write_text((P / f'{G}_manifest.toml').read_text().replace(f'../input/{INPUT.name}', '../input') if INPUT.name != 'input' else (P / f'{G}_manifest.toml').read_text())
 shutil.copytree(P / 'src', K / 'project' / G / 'src')
 (K / 'link.txt').write_text('\n'.join(order) + '\n'); print(order)
 
@@ -52,11 +56,11 @@ shutil.copytree(P / 'src', K / 'project' / G / 'src')
 import hashlib, tempfile
 C = P.parent / 'common/android/java/com/mgshd/recomp/GameBuilder.java'
 REX = Path('/home/claude/refs/rexglue-sdk/out/install/linux-amd64/bin/rexglue')
-game = json.loads((P / 'android/game.json').read_text()); h = hashlib.sha256()
+h = hashlib.sha256()
 def add(name, data): h.update(f'{name} {len(data)}\n'.encode()); h.update(data)
 T = Path(tempfile.gettempdir()) / 'recomp_parts' / G; shutil.rmtree(T, ignore_errors=True)
 shutil.copytree(K / 'project' / G, T / G)
-for p in game['programs']: put(P.parent / 'input' / p['file'], T / 'input' / p['file']); add(p['name'], p['sha256'].encode())
+for p in game['programs']: put(INPUT / p['file'], T / 'input' / p['file']); add(p['name'], p['sha256'].encode())
 subprocess.run([str(REX), 'codegen', f'{G}_manifest.toml'], cwd=T / G, check=True, capture_output=True)
 for root in (T / G / 'generated', K / 'include', K / 'clang'):
     for f in sorted(root.rglob('*')):
