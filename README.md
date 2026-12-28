@@ -11,7 +11,7 @@ an emulator: the game's program is translated to ARM code ahead of time, with th
 | --- | --- |
 | [Metal Gear Solid 2: Sons of Liberty](https://github.com/MTV2223/mgs2-hd-recomp-android) | Early test version |
 | Metal Gear Solid 3: Snake Eater | Early test version, here |
-| Metal Gear Solid: Peace Walker | Coming soon |
+| [Metal Gear Solid: Peace Walker](https://github.com/MTV2223/mgspw-hd-recomp-android) | Early test version |
 
 **The app has no game files and no game code.** It reads your own disc and builds the game on your device,
 once. It is a fan project, not made or supported by Konami. Please do not ask for or share disc images.
