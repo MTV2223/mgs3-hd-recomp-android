@@ -1,0 +1,10 @@
+{
+  "id": "mgs3", "title": "MGS3", "background": "terrain", "gyro": true,
+  "disc": "Supported: MGS HD Collection disc 1, title 4B4E0840, media 34C740C3, version 0.0.0.4.",
+  "programs": [
+    {"name": "mgs3", "file": "mgs3.xex", "sha256": "c583d7273d8cc93036423f593d299b5620323462b8e03aa5d2dbcba8c1ab465d"},
+    {"name": "mg1", "file": "mgs3/mg1.xex", "sha256": "7943a771deb9439cecfd1014c8569c7b867a18c927839f39e34a0753d70508e9"},
+    {"name": "mg2", "file": "mgs3/mg2.xex", "sha256": "3cd44077a73789aba03afe4082656592d66e7cabd42bd4202316da8eec453090"}
+  ],
+  "colors": ["0B1008", "1B2413", "2C3A1C", "46562B", "B6C96A", "B4BC9B", "F3F2E2"]
+}

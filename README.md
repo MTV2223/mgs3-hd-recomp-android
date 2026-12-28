@@ -1,1 +1,87 @@
-# mgs3-hd-recomp-android
+# MGS3 HD Recomp for Android
+
+Metal Gear Solid 3: Snake Eater from the Xbox 360 HD Collection, recompiled to run natively on Android. Not
+an emulator: the game's program is translated to ARM code ahead of time, with the
+[ReXGlue](https://github.com/rexglue/rexglue-sdk) recompiler. **Early test version.**
+
+**[Download the app](https://github.com/MTV2223/mgs3-hd-recomp-android/releases)** ·
+**[Report a bug](https://github.com/MTV2223/mgs3-hd-recomp-android/issues/new/choose)**
+
+| Game | Status |
+| --- | --- |
+| [Metal Gear Solid 2: Sons of Liberty](https://github.com/MTV2223/mgs2-hd-recomp-android) | Early test version |
+| Metal Gear Solid 3: Snake Eater | Early test version, here |
+| Metal Gear Solid: Peace Walker | Coming soon |
+
+**The app has no game files and no game code.** It reads your own disc and builds the game on your device,
+once. It is a fan project, not made or supported by Konami. Please do not ask for or share disc images.
+
+## What to expect
+
+- Tested on one device so far: Retroid Pocket 6 (Snapdragon 8 Gen 2), 60 FPS at 720p in the first areas of
+  the Virtuous Mission. The rest of the game is not tested yet. That is where you come in.
+- **Metal Gear** and **Metal Gear 2: Solid Snake** are in it too, in the game's main menu. Only their starts are tested,
+  and not yet on a device.
+- Needs Android 13 or newer, 64 bit. Snapdragon with an Adreno 6xx or 7xx GPU is recommended, because
+  the app includes the Turnip driver by Mr_Purple_666 for it. Other GPUs are untested.
+- Needs a gamepad, built in or connected.
+
+## What you need
+
+- Your own dump of **MGS HD Collection disc 1** for Xbox 360, as an ISO. It must be the version with
+  title 4B4E0840, media 34C740C3, version 0.0.0.4. The app checks this first. It is the same disc as for MGS2.
+- About 0.7 GB of free space on the device while the game is built, besides the ISO.
+
+## Install and play
+
+1. Download `MGS3-HD-Recomp-App-v0.5.apk` from the [releases](https://github.com/MTV2223/mgs3-hd-recomp-android/releases)
+   and install it.
+2. Copy your ISO to the device. Open the app and tap **Choose your disc**.
+3. Tap **Build the game** and wait until it says **Play**. This happens once. It keeps all cores busy for some
+   minutes, so the device gets warm.
+4. In the game, **Back** opens the pause menu, with the gyro settings and Quit.
+
+Keep the ISO on the device, the game reads its data from there. To save space,
+`python tools/trim_disc.py mgs3 disc1.iso "MGS3 only.iso"` makes a copy of about 4 GB on your PC that has only
+MGS3. The original is not changed. Keep it.
+
+**Gyro aiming:** press **Back** in the game and turn on **Gyro aiming**. Move the device to aim in first person, also
+together with the stick. **Gyro sensitivity** goes from 50% to 300%. It is off at first.
+
+**Updating:** install the new version over the old one. Your saves and the built game stay, and most updates take
+only seconds.
+
+## Report a bug
+
+1. In the app, leave **Test log** on Basic and play until it happens.
+2. Go back to the start screen and choose **Share logs**. The ZIP is also saved in Download. It has your
+   device model, Android version, driver, the name of your disc file and performance numbers.
+3. Open an issue here with the ZIP, where in the game it happened, and a picture or video if you can.
+
+If the game looks wrong, also try with **Fast graphics** off and tell us whether that changes it.
+
+## Known problems
+
+- Now and then a single blade of grass close to the camera pops in.
+- The game slows down with the frame rate where it is below 60.
+- 720p only for now.
+
+## More native ports
+
+Looking for more games that run natively on Android handhelds? See [Recompa](https://recompa.app/), a free and
+open source launcher and catalog of ports. This project is not in its catalog yet.
+
+## Credits
+
+[ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) by Tom Clay, built on the work of the
+[Xenia](https://xenia.jp) project. Turnip is part of [Mesa](https://mesa3d.org), built by Mr_Purple_666.
+[libadrenotools](https://github.com/bylaws/libadrenotools) by Billy Laws. The MetalGearSolidHDiOS project
+documented several of the game's problems. All licenses: `common/android/assets/licenses.txt`.
+
+The compiler in the app is the Clang of [Zig](https://ziglang.org), unchanged.
+
+## The source
+
+`mgs3/` has the fixes for this game, `common/` the app and what all the games share, `tools/app/` the scripts that
+pack the app. The SDK is ReXGlue 0.16.0 with the changes in `patches/`: apply them to the v0.16.0 source, the sdl3 one
+in `thirdparty/sdl3`.

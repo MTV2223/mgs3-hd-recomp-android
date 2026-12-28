@@ -1,0 +1,36 @@
+# Metal Gear Solid 3. Addresses are for the disc revision that tools/check_disc.py calls MATCH.
+[project]
+sdk_version = "0.16.0"
+name = "mgs3"
+game_root = "../input"
+hook_sources = ["src"]
+
+[entrypoint]
+file_path = "../input/mgs3.xex"
+out_directory_path = "generated/mgs3"
+setjmp_address = 0x82A6FBD0
+longjmp_address = 0x82A6F8B0
+
+# Fiber switching is hand-written assembly, so the SDK's own version replaces it.
+[entrypoint.shim]
+ConvertThreadToFiber = 0x821BECD8
+ConvertFiberToThread = 0x821BED68
+CreateFiber = 0x821BEDB8
+DeleteFiber = 0x821BEE98
+SwitchToFiber = 0x821BEEF8
+
+[entrypoint.vector_math]
+vexptefp = "exact"
+
+# The two MSX games, which MGS3 loads as DLLs.
+[[modules]]
+file_path = "../input/mgs3/mg1.xex"
+guest_path = 'game:\mgs3\mg1.xex'
+project_name = "mg1"
+out_directory_path = "generated/mg1"
+
+[[modules]]
+file_path = "../input/mgs3/mg2.xex"
+guest_path = 'game:\mgs3\mg2.xex'
+project_name = "mg2"
+out_directory_path = "generated/mg2"
