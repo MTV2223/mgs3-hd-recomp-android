@@ -15,6 +15,7 @@
 #include "generated/mgs3/mgs3_init.h"
 #include "blackbox.h"
 #include "perf.h"
+#include "prompts.h"
 
 #if REX_PLATFORM_ANDROID
 #include <dlfcn.h>
@@ -109,6 +110,21 @@ class Mgs3App : public rex::app::TitleApp {
         !stereo) {
       return stereo;
     }
+    const char* recording = std::getenv("MGS2_PERF");
+    for (const auto& [name, value] :
+         {// The game only samples the pictures that it resolves, and mostly all of them.
+          std::pair{"gpu.vulkan.resolve_to_textures", "true"},
+          // It starts each frame with a 4x MSAA rectangle on the surface that it draws to without.
+          std::pair{"gpu.xenos.msaa_rectangles_as_1x", "true"},
+          std::pair{"gpu.xenos.triangle_overwrites", "true"},
+          std::pair{"gpu.vulkan.separate_signed_textures", "true"},
+          std::pair{"gpu.xenos.fast_pixel_math", "true"},
+          std::pair{"gpu.vulkan.time_passes_seconds",
+                    recording && std::atoi(recording) > 0 ? "10" : "0"}}) {
+      if (auto set = settings.SetText(rex::SettingLayer::kTitle, name, value); !set) {
+        return set;
+      }
+    }
     // Disc 1 starts with the collection's menu. This build holds MGS3 only.
     return settings.SetText(rex::SettingLayer::kTitle, "title.entry", "mgs3.xex");
   }
@@ -150,6 +166,9 @@ static int Mgs3Main(Mgs3App& app, const rex::CLIArgList& args) {
     REXLOG_INFO("{}", g_driver_note);
   }
 #endif
+  if (started) {
+    prompts::SetUp(app.GetUI());
+  }
   if (started && app.FindDisc() && app.LaunchTitle()) {
     app.StartPerf();
     app.Run();

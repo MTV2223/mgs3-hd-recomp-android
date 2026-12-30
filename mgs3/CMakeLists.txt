@@ -10,4 +10,4 @@ rexglue_project(mgs3 OUTPUT_DIR generated/mgs3)
 include(../common/recomp.cmake)
 # The two MSX games.
 set(DLL_TARGETS mgs3_mg1 mgs3_mg2)
-recomp_game(mgs3 LABEL "MGS3 HD Recomp" VERSION 0.6 VERSION_CODE 6)
+recomp_game(mgs3 LABEL "MGS3 HD Recomp" VERSION 0.9 VERSION_CODE 9)

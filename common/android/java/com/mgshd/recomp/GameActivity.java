@@ -2,6 +2,7 @@ package com.mgshd.recomp;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Rect;
 import android.hardware.input.InputManager;
 import android.os.Bundle;
 import android.os.Handler;
@@ -40,6 +41,7 @@ public class GameActivity extends ReXActivity {
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     try {
       Os.setenv("MGS2_SINGLE_PASS", Options.fastGraphics(this) ? "1" : "0", true);
+      Os.setenv("MGS2_COLORS", Look.colors(), true);
       Os.setenv("MGS2_FPS", Options.fps(this) ? "1" : "0", true);
       if (Options.record(this) > 0) {
         Os.setenv("MGS2_BLACKBOX_DIR", new File(getFilesDir(), "blackbox").getAbsolutePath(), true);
@@ -72,6 +74,28 @@ public class GameActivity extends ReXActivity {
     }
     super.onCreate(state);
     fillScreen();
+    setPictureHeight();
+  }
+
+  /** Lets the display enlarge a smaller picture, which costs the game's GPU time nothing. */
+  private void setPictureHeight() {
+    Game.Picture picture = Options.picture(this);
+    if (picture == null || picture.height == 0 || mSurface == null) {
+      return;
+    }
+    Rect screen = getWindowManager().getCurrentWindowMetrics().getBounds();
+    int width = Math.max(screen.width(), screen.height());
+    int height = Math.min(screen.width(), screen.height());
+    if (height > picture.height) {
+      // The view would shrink to the size of the picture if it was free to.
+      ViewGroup.LayoutParams layout = mSurface.getLayoutParams();
+      layout.width = ViewGroup.LayoutParams.MATCH_PARENT;
+      layout.height = ViewGroup.LayoutParams.MATCH_PARENT;
+      mSurface.setLayoutParams(layout);
+      // An even width, as some displays need it.
+      mSurface.getHolder().setFixedSize(
+          Math.round(width * (float) picture.height / height / 2) * 2, picture.height);
+    }
   }
 
   private final Runnable hideBars = () -> {
@@ -111,6 +135,9 @@ public class GameActivity extends ReXActivity {
   @Override
   public void onWindowFocusChanged(boolean focused) {
     super.onWindowFocusChanged(focused);
+    // Under Android's quick settings the game has to leave the GPU to them, or they stutter.
+    covered = !focused;
+    updatePause();
     if (focused) {
       fillScreen();
     }
@@ -142,12 +169,15 @@ public class GameActivity extends ReXActivity {
   }
 
   private PauseView menu;
-  private boolean inBackground, showFps;
+  private boolean inBackground, covered, showFps;
   /** Null for a game that does not use it. */
   private GyroAim gyro;
 
   private static native void nativeSetPaused(boolean paused);
   private static native void nativeShowFps(boolean show);
+  private static native boolean nativeIsPromptShown();
+  private static native void nativeFrameLimit(int fps);
+  private static native void nativeHalfRate(boolean on);
   private static native void nativeStealthPad(boolean on);
   private static native void nativeTouch(int buttons, int leftTrigger, int rightTrigger, int leftStick,
       int rightStick);
@@ -198,7 +228,13 @@ public class GameActivity extends ReXActivity {
         } catch (UnsatisfiedLinkError e) {
           Log.w("MGS2", "The game is not loaded yet");
         }
-      }, this::openMenu);
+      }, this::openMenu, () -> {
+        try {
+          return nativeIsPromptShown();
+        } catch (UnsatisfiedLinkError e) {
+          return false;
+        }
+      });
       mLayout.addView(touchPad, new ViewGroup.LayoutParams(-1, -1));
     } else if (!wanted && touchPad != null) {
       touchPad.releaseAll();
@@ -218,9 +254,15 @@ public class GameActivity extends ReXActivity {
       gyro.update(menu == null && !inBackground);
     }
     try {
-      nativeSetPaused(menu != null || inBackground);
+      nativeSetPaused(menu != null || inBackground || covered);
+      if (Game.of(this).halfRate) {
+        nativeHalfRate(Options.halfRate(this));
+      }
       if (Game.of(this).stealthPad) {
         nativeStealthPad(inGame().getBoolean("stealth_pad", false));
+      }
+      if (Game.of(this).frameLimit) {
+        nativeFrameLimit(inGame().getBoolean("frame_limit", true) ? 30 : 0);
       }
     } catch (UnsatisfiedLinkError e) {
       Log.w("MGS2", "The game is not loaded yet");
@@ -255,6 +297,16 @@ public class GameActivity extends ReXActivity {
         speed.setText(gyro.sensitivity() + "%");
       });
     }
+    if (Game.of(this).halfRate) {
+      TextView rate = menu.addRow("Frame rate", null);
+      rate.setText(Options.halfRate(this) ? "30 FPS" : "60 FPS");
+      ((View) rate.getParent()).setOnClickListener(row -> {
+        boolean on = !Options.halfRate(this);
+        Options.of(this).edit().putBoolean(Options.HALF_RATE, on).commit();
+        nativeHalfRate(on);
+        rate.setText(on ? "30 FPS" : "60 FPS");
+      });
+    }
     if (Game.of(this).stealthPad) {
       TextView walk = menu.addRow("D-pad stealth walk", null);
       walk.setText(inGame().getBoolean("stealth_pad", false) ? "On" : "Off");
@@ -263,6 +315,16 @@ public class GameActivity extends ReXActivity {
         inGame().edit().putBoolean("stealth_pad", on).apply();
         nativeStealthPad(on);
         walk.setText(on ? "On" : "Off");
+      });
+    }
+    if (Game.of(this).frameLimit) {
+      TextView limit = menu.addRow("Steady 30 FPS", null);
+      limit.setText(inGame().getBoolean("frame_limit", true) ? "On" : "Off");
+      ((View) limit.getParent()).setOnClickListener(row -> {
+        boolean on = !inGame().getBoolean("frame_limit", true);
+        inGame().edit().putBoolean("frame_limit", on).apply();
+        nativeFrameLimit(on ? 30 : 0);
+        limit.setText(on ? "On" : "Off");
       });
     }
     TextView touch = menu.addRow("Touch controls", null);
@@ -385,6 +447,14 @@ public class GameActivity extends ReXActivity {
     args.add("--gpu.vulkan.trim_render_area=" + Options.fastGraphics(this));
     args.add("--gpu.vulkan.specialize_plain_state=" + Options.fastGraphics(this));
     args.add("--gpu.vulkan.cpu_visibility=" + Options.fastGraphics(this));
+    if (Options.halfRate(this)) {
+      args.add("--gpu.vulkan.draw_every_frames=2");
+    }
+    Game.Picture picture = Options.picture(this);
+    if (picture != null) {
+      args.add("--gpu.xenos.draw_size=" + picture.size);
+      args.add("--gpu.xenos.present_sharp=" + picture.sharp);
+    }
     if (Options.record(this) > 1) {
       File logs = new File(getExternalFilesDir(null), Game.of(this).id + "/logs");
       args.add("--perf.counters_csv=" + logs + "/frames-" + System.currentTimeMillis() / 1000 + ".csv");

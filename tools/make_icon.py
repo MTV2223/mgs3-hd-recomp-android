@@ -35,7 +35,7 @@ else:
         d.line([(x*U,y*U) for x,y in line],fill=(*SIGNAL,130),width=int(1.2*U),joint='curve')
     bg=Image.alpha_composite(Image.alpha_composite(bg,cone),layer)
     r=3*U; ImageDraw.Draw(bg).ellipse([gx-r,gy-r,gx+r,gy+r],fill=(*FOAM,255))
-font=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto[wdth,wght].ttf',int(62*U)); font.set_variation_by_axes([900,75])
+font=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto[wdth,wght].ttf',int((62 if len(sys.argv[2])==1 else 40)*U)); font.set_variation_by_axes([900,75])
 fg=Image.new('RGBA',(N,N)); f=ImageDraw.Draw(fg); b=f.textbbox((0,0),sys.argv[2],font=font); x=(N-(b[2]-b[0]))/2-b[0]-3*U; y=(N-(b[3]-b[1]))/2-b[1]+1*U
 sh=Image.new('RGBA',(N,N)); ImageDraw.Draw(sh).text((x+0.8*U,y+1.4*U),sys.argv[2],font=font,fill=(*ABYSS,220)); fg=Image.alpha_composite(fg,sh.filter(ImageFilter.GaussianBlur(1.6*U)))
 ImageDraw.Draw(fg).text((x,y),sys.argv[2],font=font,fill=(*FOAM,255))

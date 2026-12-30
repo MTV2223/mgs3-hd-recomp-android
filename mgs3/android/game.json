@@ -2,7 +2,21 @@
   "id": "mgs3", "title": "MGS3", "background": "terrain", "gyro": true,
   "disc": "Supported: MGS HD Collection disc 1, title 4B4E0840, media 34C740C3, version 0.0.0.4.",
   "trim": {"needed": ["default.xex", "mgs3", "mgs3.xex"], "neighbor": "MGS2"},
+  "half_rate": true, "default_picture": 3,
+  "pictures": [
+    {"name": "1080p, for fast devices", "size": 72},
+    {"name": "900p", "size": 60, "sharp": true},
+    {"name": "720p, sharpened to 1080p", "sharp": true},
+    {"name": "720p"},
+    {"name": "540p, sharpened to 720p", "size": 36, "height": 720, "sharp": true}
+  ],
   "news": [
+    {"version": "0.9", "changes": [
+      "Works on Android 11 and 12 too",
+      "Frame rate: 60 or 30 FPS at the same game speed, here and in the Back menu. 30 is for slower devices and longer battery life",
+      "Resolution: 1080p, 900p, 720p or 540p, with a filter that sharpens the smaller ones",
+      "Far less work for the graphics chip in every mode, so higher resolutions run faster and the battery lasts longer"
+    ]},
     {"version": "0.6", "changes": [
       "Free up space: trims your disc image from 8.7 GB to about 4 GB",
       "Touch controls: an Xbox gamepad on the screen, here and in the Back menu",
