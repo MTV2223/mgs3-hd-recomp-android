@@ -35,7 +35,7 @@ once. It is a fan project, not made or supported by Konami. Please do not ask fo
 
 ## Install and play
 
-1. Download `MGS3-HD-Recomp-App-v0.9.apk` from the [releases](https://github.com/MTV2223/mgs3-hd-recomp-android/releases)
+1. Download `MGS3-HD-Recomp-App-v0.13.apk` from the [releases](https://github.com/MTV2223/mgs3-hd-recomp-android/releases)
    and install it.
 2. Copy your ISO to the device. Open the app and tap **Choose your disc**.
 3. Tap **Build the game** and wait until it says **Play**. This happens once. It keeps all cores busy for some
@@ -68,6 +68,14 @@ the work for the graphics chip, so it helps slower devices and saves battery.
 
 **Gyro aiming:** press **Back** in the game and turn on **Gyro aiming**. Move the device to aim in first person, also
 together with the stick. **Gyro sensitivity** goes from 50% to 300%. It is off at first.
+
+**Game art:** the picture on the start screen is on your own disc, in the digital manual. The app reads it when you choose
+the disc. A trimmed disc image does not have it: choose your full disc image once, then you can go back to the trimmed one.
+
+**Home screen icon** puts an icon with that picture on your home screen. The app itself has no pictures of the game. If you
+do not want the first icon there any more, hold it and choose Remove. Do not choose Uninstall, which deletes the game.
+
+**Skip intro logos:** on the start screen, off at first. The game goes straight to the title screen.
 
 **Updating:** install the new version over the old one. Your saves and the built game stay, and most updates take
 only seconds.
@@ -104,4 +112,4 @@ The compiler in the app is the Clang of [Zig](https://ziglang.org), unchanged.
 
 `mgs3/` has the fixes for this game, `common/` the app and what all the games share, `tools/app/` the scripts that
 pack the app. The SDK is ReXGlue 0.16.0 with the changes in `patches/`: apply them to the v0.16.0 source, the sdl3 one
-in `thirdparty/sdl3`.
+in `thirdparty/sdl3`. The xma one is already in the large one.
