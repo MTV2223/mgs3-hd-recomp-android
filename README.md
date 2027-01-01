@@ -35,7 +35,7 @@ once. It is a fan project, not made or supported by Konami. Please do not ask fo
 
 ## Install and play
 
-1. Download `MGS3-HD-Recomp-App-v0.13.apk` from the [releases](https://github.com/MTV2223/mgs3-hd-recomp-android/releases)
+1. Download `MGS3-HD-Recomp-App-v0.14.apk` from the [releases](https://github.com/MTV2223/mgs3-hd-recomp-android/releases)
    and install it.
 2. Copy your ISO to the device. Open the app and tap **Choose your disc**.
 3. Tap **Build the game** and wait until it says **Play**. This happens once. It keeps all cores busy for some
@@ -68,6 +68,11 @@ the work for the graphics chip, so it helps slower devices and saves battery.
 
 **Gyro aiming:** press **Back** in the game and turn on **Gyro aiming**. Move the device to aim in first person, also
 together with the stick. **Gyro sensitivity** goes from 50% to 300%. It is off at first.
+
+**News:** the start screen shows messages for all apps of this collection, from
+[this file](https://github.com/MTV2223/mgspw-hd-recomp-android/blob/main/live/messages.txt), and tells you when a new
+version is out. For that, the app reads GitHub when you open it. It sends no data about you, but GitHub sees your internet
+address, as with any page.
 
 **Game art:** the picture on the start screen is on your own disc, in the digital manual. The app reads it when you choose
 the disc. A trimmed disc image does not have it: choose your full disc image once, then you can go back to the trimmed one.
