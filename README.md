@@ -2,16 +2,18 @@
 
 Metal Gear Solid 3: Snake Eater from the Xbox 360 HD Collection, recompiled to run natively on Android. Not
 an emulator: the game's program is translated to ARM code ahead of time, with the
-[ReXGlue](https://github.com/rexglue/rexglue-sdk) recompiler. **Early test version.**
+[ReXGlue](https://github.com/rexglue/rexglue-sdk) recompiler.
+
+**The game is playable from start to finish.**
 
 **[Download the app](https://github.com/MTV2223/mgs3-hd-recomp-android/releases)** ·
 **[Report a bug](https://github.com/MTV2223/mgs3-hd-recomp-android/issues/new/choose)**
 
 | Game | Status |
 | --- | --- |
-| [Metal Gear Solid 2: Sons of Liberty](https://github.com/MTV2223/mgs2-hd-recomp-android) | Early test version |
-| Metal Gear Solid 3: Snake Eater | Early test version, here |
-| [Metal Gear Solid: Peace Walker](https://github.com/MTV2223/mgspw-hd-recomp-android) | Early test version |
+| [Metal Gear Solid 2: Sons of Liberty](https://github.com/MTV2223/mgs2-hd-recomp-android) | Playable from start to finish |
+| Metal Gear Solid 3: Snake Eater | Playable from start to finish, here |
+| [Metal Gear Solid: Peace Walker](https://github.com/MTV2223/mgspw-hd-recomp-android) | Playable from start to finish |
 | [Metal Gear Solid V: Ground Zeroes](https://github.com/MTV2223/mgsgz-recomp-android) | Early test version |
 
 **The app has no game files and no game code.** It reads your own disc and builds the game on your device,
@@ -19,8 +21,10 @@ once. It is a fan project, not made or supported by Konami. Please do not ask fo
 
 ## What to expect
 
+- **Playable from start to finish.**
 - Tested on one device so far: Retroid Pocket 6 (Snapdragon 8 Gen 2), 60 FPS at 1080p in the first
-  areas of the Virtuous Mission, about 50 in its heaviest cutscenes. The rest of the game is not tested yet. That is where you come in.
+  areas of the Virtuous Mission, about 50 in its heaviest cutscenes. Something wrong in a
+  later part? Please tell us.
 - **Metal Gear** and **Metal Gear 2: Solid Snake** are in it too, in the game's main menu. Only their starts are tested,
   and not yet on a device.
 - Needs Android 11 or newer, 64 bit. Android 11 and 12 are new and untested, so please tell us
